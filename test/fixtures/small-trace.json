@@ -1,0 +1,19 @@
+{
+  "displayTimeUnit": "ms",
+  "metadata": { "note": "the word traceEvents in a value is harmless" },
+  "traceEvents": [
+    { "ph": "M", "name": "thread_name", "pid": 1, "tid": 10, "args": { "name": "CrRendererMain" } },
+    { "ph": "M", "name": "thread_name", "pid": 1, "tid": 20, "args": { "name": "Compositor" } },
+    { "ph": "X", "name": "RunTask", "cat": "toplevel", "pid": 1, "tid": 20, "ts": 0, "dur": 200000 },
+    { "ph": "X", "name": "RunTask", "cat": "toplevel", "pid": 1, "tid": 10, "ts": 1000, "dur": 10000 },
+    { "ph": "X", "name": "EventDispatch", "cat": "devtools.timeline", "pid": 1, "tid": 10, "ts": 2000, "dur": 4000, "args": { "data": { "type": "click" } } },
+    { "ph": "X", "name": "RunTask", "cat": "toplevel", "pid": 1, "tid": 10, "ts": 20000, "dur": 80000 },
+    { "ph": "X", "name": "EvaluateScript", "cat": "devtools.timeline", "pid": 1, "tid": 10, "ts": 21000, "dur": 50000 },
+    { "ph": "X", "name": "Layout", "cat": "devtools.timeline", "pid": 1, "tid": 10, "ts": 72000, "dur": 10000 },
+    { "ph": "X", "name": "Paint", "cat": "devtools.timeline", "pid": 1, "tid": 10, "ts": 83000, "dur": 5000 },
+    { "ph": "X", "name": "RunTask", "cat": "toplevel", "pid": 1, "tid": 10, "ts": 120000, "dur": 60000 },
+    { "ph": "X", "name": "V8.GC_MAJOR", "cat": "v8", "pid": 1, "tid": 10, "ts": 130000, "dur": 20000 },
+    { "ph": "i", "name": "ignored instant", "pid": 1, "tid": 10, "ts": 160000, "s": "t" }
+  ],
+  "otherData": { "version": "test" }
+}

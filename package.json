@@ -1,0 +1,35 @@
+{
+  "name": "janktrace",
+  "version": "0.1.0",
+  "description": "Stream Chrome performance traces and find main-thread stalls.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Denoax/janktrace.git"
+  },
+  "bugs": "https://github.com/Denoax/janktrace/issues",
+  "type": "module",
+  "bin": {
+    "janktrace": "./bin/janktrace.js"
+  },
+  "exports": "./src/index.js",
+  "files": [
+    "bin",
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check bin/janktrace.js && node --check src/analyze.js && node --check src/index.js && node --check src/report.js && node --check src/trace-event-stream.js && node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "chrome-trace",
+    "performance",
+    "profiling",
+    "cli"
+  ],
+  "license": "MIT"
+}
