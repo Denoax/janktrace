@@ -48,12 +48,11 @@ function cursorAt(time) {
 function banner(portrait, time) {
   const margin = portrait ? 64 : 105;
   const lastX = 1280 - margin;
-  const trackY = portrait ? 340 : 355;
+  const trackY = portrait ? 315 : 320;
   const laneHeight = portrait ? 146 : 124;
   const laneBottom = trackY + laneHeight;
   const axisY = laneBottom + 61;
   const axisFont = portrait ? 52 : 32;
-  const labelSize = portrait ? 55 : 35;
   const end = (ms) => margin + (lastX - margin) * ms / spanMs;
   const cursor = cursorAt(time);
   const cursorX = end(cursor.atMs);
@@ -61,7 +60,6 @@ function banner(portrait, time) {
   const subdued = '#4d5847';
   const milestones = portrait ? [0, spanMs] : [0, 50, 100, 150, spanMs];
   const titleY = portrait ? 204 : 196;
-  const markCenterY = portrait ? 155 : 151;
 
   const lanes = tasks.map(({ atMs, durationMs }) => {
     const left = end(atMs);
@@ -94,14 +92,7 @@ function banner(portrait, time) {
   <desc>Renderer main thread, ${spanMs} milliseconds. Long tasks are ${first.durationMs} milliseconds at plus ${first.atMs} and ${second.durationMs} milliseconds at plus ${second.atMs}.</desc>
   <rect width="1280" height="720" fill="#f7f8f2"/>
   <g font-family="Liberation Sans, sans-serif">
-    <g transform="translate(${margin + 48} ${markCenterY})" stroke="#25351c" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle r="46"/>
-      <path d="M-24 12h10V-10H4v22h19"/>
-      <path d="M5-18v-9" stroke="#709344"/>
-    </g>
-    <text x="${margin + 130}" y="${titleY}" font-size="${portrait ? 133 : 125}" letter-spacing="-4" font-weight="700" fill="#1b241b">janktrace</text>
-    ${portrait ? '' : `<text x="${lastX}" y="179" text-anchor="end" fill="${subdued}" font-family="Liberation Mono, monospace" font-size="32">small-trace.json</text>`}
-    <text x="${margin}" y="${trackY - 48}" font-size="${labelSize}" font-weight="600" fill="${subdued}">Renderer main thread</text>
+    <text x="${margin}" y="${titleY}" font-size="${portrait ? 133 : 125}" letter-spacing="-4" font-weight="700" fill="#1b241b">janktrace</text>
     <rect x="${margin}" y="${trackY}" width="${lastX - margin}" height="${laneHeight}" rx="9" fill="#eef1e6"/>
     ${lanes}
     <g stroke="#7e8b6e" stroke-width="3">
