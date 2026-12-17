@@ -1,12 +1,10 @@
-# janktrace
+# <img src="showcase/janktrace.svg" alt="janktrace — two long tasks on the renderer main thread, 80 ms at +19 ms and 60 ms at +119 ms" width="100%">
 
 Find the main-thread stalls hiding in a Chrome performance trace.
 
 `janktrace` reads DevTools trace JSON as a stream, selects the renderer main
 thread, and reports long tasks plus the work that tends to cause them. It has no
 runtime dependencies and does not load the whole trace into memory.
-
-![Renderer main-thread timeline across 179 ms. The two long tasks last 80 ms at +19 ms and 60 ms at +119 ms.](./showcase/janktrace-banner.webp)
 
 Example output from the test fixture:
 
