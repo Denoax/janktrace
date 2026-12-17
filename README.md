@@ -1,4 +1,4 @@
-# <img src="showcase/janktrace.svg" alt="janktrace — two long tasks on the renderer main thread, 80 ms at +19 ms and 60 ms at +119 ms" width="100%">
+# <picture><source media="(prefers-reduced-motion: reduce)" srcset="showcase/janktrace-still.png"><img src="showcase/janktrace.gif" alt="janktrace — two long tasks on the renderer main thread, 80 ms at +19 ms and 60 ms at +119 ms" width="100%"></picture>
 
 Find the main-thread stalls hiding in a Chrome performance trace.
 
